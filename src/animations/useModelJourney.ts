@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export function useModelJourney() {
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || !window.matchMedia("(min-width: 901px)").matches) return;
+    if (!window.matchMedia("(min-width: 901px)").matches) return;
     let observer: MutationObserver | undefined;
     let context: { revert: () => void; add: (callback: () => void) => void } | undefined;
     let cancelled = false;
@@ -29,11 +29,7 @@ export function useModelJourney() {
             const right = contentRect.left;
             return { center: (left + right) / 2, width: Math.max(0, right - left) };
           };
-          const restingCenterX = () => {
-            const style = getComputedStyle(visual);
-            const width = visual.offsetWidth;
-            return window.innerWidth - parseFloat(style.right) - width / 2;
-          };
+          const restingCenterX = () => visual.getBoundingClientRect().left + visual.offsetWidth / 2;
           // Keep the hero placement through the first page; move and shrink into the left gutter while entering About.
           gsap.fromTo(visual, { x: 0, scale: 1 }, {
             x: () => {
@@ -47,10 +43,10 @@ export function useModelJourney() {
               return gutter ? Math.min(0.76, Math.max(0.2, (gutter.width - 24) / visualWidth)) : 0.76;
             },
             ease: "none",
-            scrollTrigger: { trigger: "#about", start: "top 92%", end: "top 68%", scrub: 0.35, invalidateOnRefresh: true, onUpdate: ({ progress }) => visual.classList.toggle("is-past-hero", progress > 0.98) },
+            scrollTrigger: { trigger: "#about", start: "top bottom", end: "top 35%", scrub: true, invalidateOnRefresh: true, onUpdate: ({ progress }) => visual.classList.toggle("is-past-hero", progress > 0.98) },
           });
           // Once parked beside About, keep position and size fixed; rotate more as the remaining sections scroll by.
-          ScrollTrigger.create({ trigger: "#about", start: "top top", endTrigger: "#contact", end: "bottom bottom", onUpdate: ({ progress }) => window.dispatchEvent(new CustomEvent("portfolio:model-rotation", { detail: progress * 2 })) });
+          ScrollTrigger.create({ trigger: "#about", start: "top top", endTrigger: "#contact", end: "bottom bottom", onUpdate: ({ progress }) => window.dispatchEvent(new CustomEvent("portfolio:model-rotation", { detail: progress * (reducedMotion ? 0 : 2) })) });
           ScrollTrigger.create({
             trigger: "#contact",
             start: "top bottom",
