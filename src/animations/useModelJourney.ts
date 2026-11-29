@@ -47,19 +47,6 @@ export function useModelJourney() {
           });
           // Once parked beside About, keep position and size fixed; rotate more as the remaining sections scroll by.
           ScrollTrigger.create({ trigger: "#about", start: "top top", endTrigger: "#contact", end: "bottom bottom", onUpdate: ({ progress }) => window.dispatchEvent(new CustomEvent("portfolio:model-rotation", { detail: progress * (reducedMotion ? 0 : 2) })) });
-          ScrollTrigger.create({
-            trigger: "#contact",
-            start: "top bottom",
-            end: "bottom bottom",
-            onUpdate: ({ progress, isActive }) => {
-              gsap.set(visual, { y: window.innerHeight * 0.1 * progress });
-              visual.classList.toggle("is-contact", isActive);
-            },
-            onLeaveBack: () => {
-              gsap.set(visual, { y: 0 });
-              visual.classList.remove("is-contact");
-            },
-          });
           let resizeFrame = 0;
           const onResize = () => {
             cancelAnimationFrame(resizeFrame);
