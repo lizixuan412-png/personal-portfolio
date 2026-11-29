@@ -4,9 +4,9 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const experienceItems = [
-  { title: "商业分析", detail: "以獐子岛为对象开展财务舞弊及商业模式分析。项目性质、本人分工与分析产出仍待补充核实。", color: "#e28a52" },
-  { title: "线上运营", detail: "有个人线上运营创业实践；业务形态、具体工作与可核实结果待补充。", color: "#739988" },
-  { title: "工程实践", detail: "参与基于 ESP32 的机器人制作与开发；本人负责模块和实现成果待补充。", color: "#102522" },
+  { title: "商业分析", detail: "参与獐子岛财务舞弊与商业模式课程案例分析。", color: "#e28a52" },
+  { title: "线上运营", detail: "个人线上运营创业实践。", color: "#739988" },
+  { title: "工程实践", detail: "参与基于 ESP32 的机器人制作与开发。", color: "#102522" },
 ];
 
 function createBandRing(radius: number, width: number, depth: number) {
