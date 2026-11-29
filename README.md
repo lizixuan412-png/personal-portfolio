@@ -28,13 +28,15 @@ npm run preview
 
 ## GitHub Pages 部署
 
+正式网站：https://lizixuan412-png.github.io/personal-portfolio/
+
 仓库包含 `.github/workflows/deploy-pages.yml`：向 `main` 或 `master` 推送后会运行类型检查、构建并通过 GitHub Actions 发布 Pages，也可在 Actions 页面手动运行。
 
 首次部署前：
 
-1. 将代码推送到确认的 GitHub 仓库。
+1. 将代码推送到 GitHub 仓库。
 2. 在仓库 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**。
-3. 检查 **Actions** 页面中的构建与部署状态。
+3. 检查 **Actions** 页面中的构建与部署状态，并打开正式网址核对页面与静态资源。
 
 Vite 会在 Actions 中根据仓库名自动设置站点路径：普通项目仓库使用 `/<仓库名>/`，名称以 `.github.io` 结尾的用户/组织站点使用根路径 `/`。无需手动改资源或锚点路径。
 

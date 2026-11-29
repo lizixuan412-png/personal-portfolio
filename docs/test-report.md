@@ -3,9 +3,9 @@
 ## 范围与结论
 
 - 日期：2026-11-29
-- 测试对象：Vite 生产构建，由 `npm run preview -- --host 127.0.0.1 --port 4173` 提供，地址 `http://127.0.0.1:4173/`。
+- 测试对象：Vite 生产构建（本地预览 `http://127.0.0.1:4173/`）及 GitHub Pages 正式网站 `https://lizixuan412-png.github.io/personal-portfolio/`。
 - 浏览器：Playwright CLI 驱动的 Chromium；Lighthouse 13.6.0 实验室测试。
-- 最终结论：**生产构建成功；候选版本尚未达到所有发布目标。** Lighthouse Performance 为 78，低于目标 90；仓库没有可下载简历文件。没有执行部署。
+- 最终结论：**生产构建和 GitHub Pages 部署成功，线上页面经浏览器复核；性能分数仍低于目标，且没有简历下载文件，因此未达到全部生产验收目标。**
 
 ## 本轮修复
 
@@ -35,7 +35,7 @@
 | 滚动动画性能 | 部分通过/设备覆盖不足 | 本地 Chromium 合成滚动 1.2s 记录 195 帧、平均间隔 6.2ms、最大间隔 16.8ms。该数字是本机实验室观测，不代表低端真机性能；未在实体手机/不同 GPU 上测量。 |
 | SEO 基础 | 通过 | Lighthouse SEO 100；有 `zh-CN`、单一 H1、正式 title/description、favicon、robots.txt、OG/Twitter 标题/描述。 |
 | 标题、描述、favicon、社交分享 | 通过（基础字段） | 浏览器实测 title、description、OG/Twitter title/description/card 与 favicon 均存在。因没有确认的线上域名和分享封面，未设置 canonical、`og:url` 或 `og:image`；社交卡片展示效果未在社交平台实测。 |
-| GitHub Pages 子路径 | 通过（静态模拟） | 使用生产 `dist` 在 `/portfolio/` 前缀下提供页面；主 JS/CSS、favicon 和三张照片均从前缀下加载，HTTP 200，无请求失败。真实 GitHub Pages 尚未部署，平台配置/404 行为未实测。 |
+| GitHub Pages 子路径 | 通过（真实部署） | 正式网址为 `https://lizixuan412-png.github.io/personal-portfolio/`；线上 HTML、JS、CSS、favicon、GSAP/ScrollTrigger 分块和三张 ESP32 图片均从 `/personal-portfolio/` 子路径加载并返回 HTTP 200。 |
 
 ## Lighthouse 分数
 
@@ -67,8 +67,18 @@ Performance 的主要瓶颈为总阻塞时间 990ms、主线程工作约 3.9s，
 - `npm ci` 干净安装成功，npm audit 报告 0 vulnerabilities；`npm run typecheck` 与 `npm run build` 成功。生产构建仍有 548.99 kB 的 `ExperienceObject` chunk 警告。
 - 凭证扫描未发现疑似 API Key、Token、私钥或凭证赋值；排除生成目录后未发现 `.env`、密钥证书、Office/PDF 私人文件。电话和微信在源码及素材清单中出现，是本人明确要求作为网站联系方式展示的内容。
 - 奖项、创业/课程/工程经历和联系方式均依照本人提供的文字、材料与发布要求记录在 `docs/PROFILE.md`；没有年份、身份、业绩数据或机器人功能等超出材料的扩写。
-- GitHub Pages Actions 工作流已配置，但因没有 Git commit 或远程仓库，尚未运行 GitHub 上的 CI 或部署；线上页面、动画和移动端仍待发布后实测。
+- GitHub Pages Actions 工作流与远程仓库配置已完成；首次运行因尚未启用 Pages 而失败。将 Pages 发布源设为 GitHub Actions 后，重新运行的 Actions 构建和部署均成功（run `46232616165`）。
 - `dist/` 与浏览器/报告临时输出列入 `.gitignore`，不会被常规 `git add -A` 纳入仓库。
+
+## 正式网站线上复核（2026-11-29）
+
+- 正式网址：<https://lizixuan412-png.github.io/personal-portfolio/>；公开仓库：<https://github.com/lizixuan412-png/personal-portfolio>。
+- Playwright 驱动 Chromium 实际打开页面，页面标题为“个人作品集｜商业 × 工程 × AI”。桌面视口 1440×900、移动视口 390×844 均可渲染；移动端文档宽 375px，小于 390px 视口，无横向溢出。
+- 线上项目详情可展开。ESP32 三张项目照片加载完成，原始尺寸分别为 1280、1280、810px；三张图片和 HTML、主 JS、CSS、动态模块、GSAP/ScrollTrigger、favicon 网络响应均为 HTTP 200。
+- 所有五个导航锚点均能找到对应区块；点击“申请方向”后地址更新为 `#apply` 并滚动到对应区块。页面控制台没有错误或警告。
+- Chromium 模拟 `prefers-reduced-motion: reduce` 后媒体查询命中；移动端布局宽度仍无溢出。已在浏览器中捕获桌面、移动端截图并目视检查。
+- Actions 首次部署前运行失败，原因为仓库未启用 Pages。切换 Pages source 为 GitHub Actions 后，Actions 构建、类型检查、构建产物上传及部署均成功；部署网址已在线访问验证。
+- Actions 对 `configure-pages@v5`、`upload-artifact`、`deploy-pages@v4` 显示 Node.js 20 弃用提示；本轮未因此失败，建议后续关注 action 的 Node 运行时兼容更新。
 
 ## 截图证据
 
@@ -92,10 +102,9 @@ Performance 的主要瓶颈为总阻塞时间 990ms、主线程工作约 3.9s，
 
 - 电话拨号与微信自定义协议在真实手机上能否唤起目标应用。
 - 实体手机、低端 GPU、其他浏览器及屏幕阅读器行为。
-- 真正的 GitHub Pages 部署环境、部署 action 和线上 404 路由配置。
 - 社交平台对 OG/Twitter 卡片的实际抓取；缺少已确认域名和分享图片。
 - 页面没有普通外部网站链接，因此无法实测第三方目标站点可用性。
 
 ## 部署门槛
 
-最终 TypeScript 检查和生产构建已成功，但由于 Performance 目标未达、简历下载缺失及若干真实设备/部署环境未验证，本轮验收结论为**有条件未通过，不建议将其标记为生产验收完成**。没有执行部署。若用户决定进入部署阶段，应先决定简历下载是否属于本次范围并提供批准文件；性能目标若要求严格 ≥90，还需继续针对 Three.js/主线程进行优化后重新运行 Lighthouse。
+最终 TypeScript 检查、生产构建和线上部署均成功。由于 Lighthouse Performance 为 78、缺少简历文件，以及真实设备/读屏器覆盖有限，本轮总体验收仍为**未完全通过**。网站已经部署并可访问；若要求达到全部发布目标，仍需决定是否提供简历文件，并优化 Three.js/主线程后重新执行 Lighthouse 与真实设备复核。
