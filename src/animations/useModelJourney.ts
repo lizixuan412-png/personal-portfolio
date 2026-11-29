@@ -43,13 +43,14 @@ export function useModelJourney() {
             scale: () => {
               const gutter = measureGutter();
               const visualWidth = visual.offsetWidth;
+              // Fit the model into the clear gutter beside the About copy.
               return gutter ? Math.min(0.76, Math.max(0.2, (gutter.width - 24) / visualWidth)) : 0.76;
             },
             ease: "none",
             scrollTrigger: { trigger: "#about", start: "top 92%", end: "top 68%", scrub: 0.35, invalidateOnRefresh: true, onUpdate: ({ progress }) => visual.classList.toggle("is-past-hero", progress > 0.98) },
           });
           // Once parked beside About, keep position and size fixed; rotate more as the remaining sections scroll by.
-          ScrollTrigger.create({ trigger: "#about", start: "top top", endTrigger: "#contact", end: "bottom bottom", onUpdate: ({ progress }) => window.dispatchEvent(new CustomEvent("portfolio:model-rotation", { detail: reducedMotion ? progress * 0.2 : progress })) });
+          ScrollTrigger.create({ trigger: "#about", start: "top top", endTrigger: "#contact", end: "bottom bottom", onUpdate: ({ progress }) => window.dispatchEvent(new CustomEvent("portfolio:model-rotation", { detail: progress * 2 })) });
           ScrollTrigger.create({
             trigger: "#contact",
             start: "top bottom",
