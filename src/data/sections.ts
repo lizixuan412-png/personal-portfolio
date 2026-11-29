@@ -8,5 +8,5 @@ export const portfolioSections = {
   recognition: { number: "03", label: "RECOGNITION", title: "竞赛奖项", lead: "", items: [["省级", "创新能力大赛省级一等奖"], ["校级", "工程制图大赛校级二等奖"]] },
   leadership: { number: "04", label: "LEADERSHIP", title: "分析问题，也把方案讲清楚", lead: "希望在团队中承担商业分析、方案表达与协作推进工作，重视责任落实和及时沟通。", items: ["商业模式与市场分析：结合个人线上创业实践与獐子岛案例分析，关注市场需求、产品定位、运营逻辑及经营风险", "商业计划书撰写：愿意参与市场分析、商业模式梳理与方案内容撰写，将分析转化为清晰、可讨论的计划", "PPT 汇报与现场答辩：有 PPT 信息梳理与方案汇报实践，愿与团队协作准备汇报材料、打磨表达并参与现场答辩", "组织与协作：担任团支书，参与班级及团日活动策划组织；参与黑客松人员招募和沟通对接"] },
   capabilities: { number: "05", label: "CAPABILITIES", title: "把实践经验转化为行动", lead: "以实际创业、商业分析、工程实践与 AI 辅助工作呈现跨学科能力。", items: [["Entrepreneurial Mindset · 创业思维", "独立运营个人线上创业项目，围绕市场需求探索产品与服务，并关注成本、利润空间和运营效率。"], ["Business Analysis · 商业分析", "参与獐子岛财务舞弊与商业模式课程小组分析，结合年报、公告和监管决定研究经营风险、成本结转及内部控制。"], ["Product & Operations · 产品与运营", "参与产品定位、定价、推广获客、客户沟通及经营管理等环节。"], ["Engineering Practice · 工程实践", "参与基于 ESP32 的机器人开发，使用 SolidWorks 三维建模及基础 C++ 编程。"], ["AI-Assisted Development · AI 辅助开发", "具备 AI 工具应用及 Vibe Coding 实践能力，利用 AI 辅助信息检索、方案策划、网页开发与原型构建。"], ["Leadership & Collaboration · 组织与协作", "担任团支书，参与班级与团日活动策划组织，以及黑客松人员招募和沟通对接。"]] },
-  contact: { number: "06", label: "CONTACT", title: "期待加入跨学科实践", lead: "目前关注商业运营与商业分析方向。" }
+  contact: { number: "06", label: "CONTACT", title: "期待加入跨学科实践", lead: "商业运营与商业分析方向。" }
 } as const;
