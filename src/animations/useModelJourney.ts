@@ -29,7 +29,7 @@ export function useModelJourney() {
       const update = () => {
         frame = 0;
         const aboutTop = about.getBoundingClientRect().top + window.scrollY;
-        const transitionStart = aboutTop - window.innerHeight;
+        const transitionStart = Math.max(0, aboutTop - window.innerHeight);
         const transitionEnd = aboutTop - window.innerHeight * 0.35;
         const progress = Math.min(1, Math.max(0, (window.scrollY - transitionStart) / Math.max(1, transitionEnd - transitionStart)));
         const gutter = measureGutter();
